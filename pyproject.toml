@@ -1,5 +1,5 @@
 [project]
-name = "pptx-mcp-server"
+name = "iflow-mcp_pptx-mcp-server"
 version = "0.1.0"
 description = "Create Slides with a simple Python MCP server using Python PPTX library"
 readme = "README.md"
@@ -9,7 +9,9 @@ dependencies = [
     "numpy>=2.2.5",
     "pillow>=11.2.1",
     "python-pptx>=1.0.2",
+    "python-dotenv",
 ]
+scripts = {"pptx-mcp-server" = "server:main"}
 
 [dependency-groups]
 dev = [

@@ -1245,8 +1245,9 @@ def batch_update(filename: str, requests: List[Dict[str, Dict[str, Any]]]) -> Di
     return {"presentation_id": filename, "replies": replies}
 
 
-# --- Running the Server ---
-if __name__ == "__main__":
+# --- Main Function ---
+def main():
+    """Main entry point for the MCP server"""
     print(f"💾 Presentations will be saved in: {SAVE_DIR.resolve()}")
     print("-" * 30)
     try:
@@ -1258,4 +1259,8 @@ if __name__ == "__main__":
         print("   Image rendering resource will likely fail.")
     print("-" * 30)
     print(f"🚀 Starting FastMCP server for PowerPoint generation on {HOST}:{PORT}...")
-    mcp.run(transport="sse", host=HOST, port=PORT)
+    mcp.run(transport="stdio")
+
+# --- Running the Server ---
+if __name__ == "__main__":
+    main()
